@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задание 12. Личные окончания глаголов</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #2c3e50;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+            max-width: 650px;
+            width: 100%;
+        }
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            color: #1a252f;
+            margin-bottom: 10px;
+        }
+        .instruction {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+        .question {
+            margin-bottom: 18px;
+            display: flex;
+            align-items: flex-start;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+        .question-number {
+            font-weight: bold;
+            margin-right: 12px;
+            color: #95a5a6;
+            width: 25px;
+            flex-shrink: 0;
+            padding-top: 2px;
+        }
+        .word-container {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        input[type="text"] {
+            width: 35px;
+            height: 30px;
+            text-align: center;
+            font-size: 18px;
+            border: none;
+            border-bottom: 2px solid #3498db;
+            background: transparent;
+            margin: 0 4px;
+            outline: none;
+            text-transform: lowercase;
+            transition: all 0.2s;
+        }
+        input[type="text"]:focus {
+            border-bottom-color: #2980b9;
+            background-color: #eaf2f8;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #result {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            min-height: 25px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Задание 12. Личные окончания глаголов</h1>
+    <p class="instruction">Вставьте пропущенную букву в окончание глагола.</p>
+    
+    <div id="quiz-container"></div>
+    <button onclick="checkAnswers()">Проверить</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    // Массив с данными: часть до пропуска, правильная буква, часть после пропуска
+    const questions = [
+        { before: "(они) гон", answer: "я", after: "тся" },
+        { before: "(они) держ", answer: "а", after: "т (кур)" },
+        { before: "(они) изуч", answer: "а", after: "т (математику)" },
+        { before: "(они) леч", answer: "а", after: "тся (травами)" },
+        { before: "(они) лицемер", answer: "я", after: "т" },
+        { before: "(они) ма", answer: "ю", after: "тся (от жары)" },
+        { before: "(они) наточ", answer: "а", after: "т (коньки)" },
+        { before: "(они) посел", answer: "я", after: "тся (в деревне)" },
+        { before: "(они) ропщ", answer: "у", after: "т (на судьбу)" },
+        { before: "(отношения) слож", answer: "а", after: "тся" },
+        { before: "(попугаи) бормоч", answer: "у", after: "т" },
+        { before: "(правда глаза) кол", answer: "е", after: "т" },
+        { before: "(претенденты) бор", answer: "ю", after: "тся" },
+        { before: "(продавцы) назнач", answer: "а", after: "т (цену)" },
+        { before: "(птицы) корм", answer: "я", after: "тся (насекомыми)" }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+
+    // Генерация теста
+    questions.forEach((q, index) => {
+        const questionDiv = document.createElement('div');
+        questionDiv.className = 'question';
+        
+        questionDiv.innerHTML = `
+            <div class="question-number">${index + 1}.</div>
+            <div class="word-container">
+                <span>${q.before}</span>
+                <input type="text" maxlength="1" id="input-${index}" autocomplete="off" spellcheck="false">
+                <span>${q.after}</span>
+            </div>
+        `;
+        quizContainer.appendChild(questionDiv);
+    });
+
+    // Функция проверки
+    function checkAnswers() {
+        let correctCount = 0;
+        let allCorrect = true;
+
+        questions.forEach((q, index) => {
+            const input = document.getElementById(`input-${index}`);
+            const userAnswer = input.value.trim().toLowerCase();
+            const correctAnswer = q.answer.toLowerCase();
+
+            if (userAnswer === correctAnswer) {
+                correctCount++;
+                input.style.color = '#27ae60';
+                input.style.borderBottomColor = '#27ae60';
+                input.style.fontWeight = 'bold';
+            } else {
+                allCorrect = false;
+                input.style.color = '#c0392b';
+                input.style.borderBottomColor = '#c0392b';
+                input.style.fontWeight = 'bold';
+            }
+        });
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.style.color = allCorrect ? '#27ae60' : '#e67e22';
+        resultDiv.innerHTML = `Вы ввели правильно ${correctCount} из ${questions.length} букв.`;
+        
+        if (allCorrect) {
+            resultDiv.innerHTML += "<br>Отлично! Все ответы верны!";
+        }
+    }
+</script>
+
+</body>
+</html>
